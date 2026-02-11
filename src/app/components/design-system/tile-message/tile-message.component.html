@@ -1,0 +1,54 @@
+<a
+   role="listitem"
+   [href]="(data() | pageTranslation)?.firstTitle ? `sms:${((data() | pageTranslation)?.firstTitle! | translate | stripHtml)}` : null"
+   [attr.aria-label]="'ALT_TEXT.TILE_MESSAGE.ARIA_LABEL' | translate"
+>
+   <div class="flex flex-col tile-main">
+      @if ((data() | pageTranslation)?.description) {
+      <div
+         class="ckeditor-content"
+         [innerHTML]="
+            (data() | pageTranslation)?.description!
+               | translate
+               | replaceStringDark
+                  : 'hsl(258, 88%, 40%)'
+                  : 'var(--color-primary-400)'
+               | safeHtml
+         "
+      ></div>
+      }
+      <div class="tile-container flex justify-between items-center">
+         <div class="flex items-center tile-body">
+            <img
+               [src]="
+                  (data() | pageTranslation)?.image ||
+                  (data() | pageTranslation)?.staticImage
+               "
+               aria-hidden="true"
+               alt=""
+               class="tile-image"
+            />
+            @if ((data() | pageTranslation)?.firstTitle) {
+            <h3
+               [innerHTML]="
+                  (data() | pageTranslation)?.firstTitle!
+                     | translate
+                     | replaceStringDark
+                        : 'hsl(258, 88%, 40%)'
+                        : 'var(--color-primary-400)'
+                     | safeHtml
+               "
+               class="tile-title ckeditor-content"
+            ></h3>
+            }
+         </div>
+         <div>
+            <mat-icon
+               [svgIcon]="
+                  isDarkMode() ? 'icon-message-dark' : 'icon-message-light'
+               "
+            ></mat-icon>
+         </div>
+      </div>
+   </div>
+</a>

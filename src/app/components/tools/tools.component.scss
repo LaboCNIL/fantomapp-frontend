@@ -1,0 +1,121 @@
+// Variables z-index pour la hiérarchie des couches
+$z-index-background: 0; // Image de fond (en dessous)
+$z-index-hover: 1; // Images hover (au-dessus du background)
+$z-index-content: 2; // Contenu (texte, icônes - au-dessus de tout)
+
+@mixin hover-pseudo-element {
+   content: "";
+   position: absolute;
+   inset: 0;
+   opacity: 0;
+   transition: opacity 0.2s;
+   pointer-events: none;
+   z-index: $z-index-hover;
+}
+
+.tools-container {
+   gap: var(--spacing-5);
+   padding: var(--spacing-3);
+   padding-top: var(--spacing-6);
+   padding-bottom: 166px;
+}
+
+.tools-title {
+   padding-left: var(--spacing-3);
+}
+
+.tools-items {
+   gap: var(--spacing-5);
+}
+
+.tools-item {
+   padding: 22px 4px;
+   gap: 19px;
+   background-size: cover;
+   border: 4px solid var(--background-4);
+   border-radius: var(--border-radius-4);
+   box-shadow: var(--shadow-1);
+   position: relative;
+}
+
+.tools-item-bg {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   border-radius: var(--border-radius-4);
+   transition: opacity 0.2s;
+   pointer-events: none;
+   z-index: $z-index-background;
+}
+
+// Styles communs pour les pseudo-éléments hover
+.hoverable::before {
+   @include hover-pseudo-element;
+   border-radius: var(--border-radius-4);
+}
+
+// Images spécifiques pour chaque tool (plus spécifique pour surcharger)
+.hoverable.password-check-hover::before {
+   background: url("../../../assets/images/Property-hover.png") center/cover;
+}
+
+.hoverable.blur-image-hover::before {
+   background: url("../../../assets/images/blur-hover-.png") center/cover;
+}
+
+.hoverable.visibility-check-hover::before {
+   background: url("../../../assets/images/visibility-hover.png") center/cover;
+}
+
+.hoverable:hover,
+.hoverable:active {
+   background-color: var(--color-neutral-light-content-1_66);
+}
+
+.hoverable:hover::before,
+.hoverable:active::before {
+   opacity: 1;
+}
+
+.hoverable:hover .tools-item-bg,
+.hoverable:active .tools-item-bg {
+   opacity: 0;
+}
+
+// Classe utilitaire pour les éléments de contenu au-dessus des hover
+.tools-content-layer {
+   position: relative;
+   z-index: $z-index-content;
+}
+
+.tools-item-body {
+   gap: var(--spacing-2);
+   @extend .tools-content-layer;
+}
+
+.tools-item-img {
+   min-width: 116px;
+   max-width: 116px;
+   height: 92px;
+   object-fit: contain;
+   @extend .tools-content-layer;
+}
+
+.tools-item-text {
+   gap: var(--spacing-1);
+   @extend .tools-content-layer;
+}
+
+.tools-item > div:last-child {
+   @extend .tools-content-layer;
+}
+
+.tools-item-title {
+   color: var(--color-neutral-light-background-1);
+}
+
+.tools-item-description {
+   color: var(--color-neutral-light-background-3);
+}

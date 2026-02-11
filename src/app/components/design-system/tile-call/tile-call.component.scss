@@ -1,0 +1,44 @@
+.tile-main {
+   gap: var(--spacing-3);
+}
+
+.tile-container {
+   background-color: var(--background-2);
+   padding: 13px 18px;
+   border-radius: var(--border-radius-3);
+   transition: background-color 0.2s;
+}
+
+.tile-container:hover,
+.tile-container:focus {
+   background-color: var(--background-41);
+}
+
+.tile-body {
+   width: 100%;
+   overflow: auto;
+}
+
+.tile-title {
+   text-overflow: ellipsis;
+   overflow: hidden;
+   width: 100%;
+   white-space: nowrap;
+
+   ::ng-deep p {
+      width: 100%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+   }
+}
+
+.tile-image {
+   margin-right: var(--spacing-2);
+   width: 38px;
+   height: 38px;
+   object-fit: contain;
+}
+a:focus-visible {
+   display: block;
+}

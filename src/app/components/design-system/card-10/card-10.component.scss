@@ -1,0 +1,30 @@
+.card-container {
+   padding: 8px;
+   background-color: var(--background-2);
+   border-radius: 16px;
+   gap: 12px;
+   box-shadow: var(--shadow-1);
+}
+
+.card-container:hover,
+.card-container:focus {
+   background-color: var(--background-39);
+
+   .card-title {
+      color: var(--color-11);
+   }
+}
+
+.card-image {
+   width: 109px;
+   height: 73px;
+   object-fit: cover;
+   border-radius: 10px;
+   object-position: top left;
+}
+
+.card-title {
+   font-weight: 600;
+   color: var(--color-3);
+   transition: color 0.2s;
+}

@@ -1,0 +1,59 @@
+.tile-main {
+   background-color: var(--background-2);
+   border-radius: var(--border-radius-3);
+   padding: var(--spacing-3);
+}
+
+.tile-main:hover,
+.tile-main:focus {
+   background-color: var(--background-41);
+}
+
+.tile-container {
+   overflow: auto;
+   gap: 6px;
+}
+
+.tile-title {
+   display: block;
+   font-weight: var(--font-weight-title);
+   text-overflow: ellipsis;
+   overflow: hidden;
+   width: 100%;
+   white-space: nowrap;
+
+   ::ng-deep p {
+      width: 100%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+   }
+}
+
+.tile-link {
+   font-size: var(--font-size-body-sm);
+   color: var(--color-5);
+   text-overflow: ellipsis;
+   overflow: hidden;
+   width: 100%;
+   white-space: nowrap;
+   text-decoration: underline;
+
+   ::ng-deep p {
+      width: 100%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+   }
+}
+
+.tile-image {
+   margin-right: 6px;
+   width: 18px;
+   height: 18px;
+   object-fit: contain;
+}
+
+a:focus-visible {
+   display: block;
+}

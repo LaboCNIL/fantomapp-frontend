@@ -1,0 +1,483 @@
+// Variables pour les styles répétés
+$step-background-gradient: linear-gradient(
+   180deg,
+   var(--color-neutral-light-content-1) 0%,
+   color-mix(in srgb, var(--color-neutral-light-content-1) 95%, transparent)
+      44.93%,
+   color-mix(in srgb, var(--color-neutral-light-content-1) 70%, transparent)
+      100%
+);
+
+$bubble-left-step-2: 0.385;
+$bubble-left-step-3: 0.615;
+$bubble-left-step-4: 0.84;
+
+// Mixin pour les styles communs des étapes 2, 3, 4
+@mixin step-overlay-styles {
+   .blurred-background {
+      display: none;
+   }
+   background: $step-background-gradient;
+}
+
+// Mixin pour les masques radial-gradient
+@mixin step-mask($position) {
+   -webkit-mask: radial-gradient(
+      circle at $position,
+      transparent 40px,
+      black 40px
+   );
+   mask: radial-gradient(circle at $position, transparent 40px, black 40px);
+}
+
+// Classe de base commune pour les étapes 2, 3, 4
+.onboarding-step {
+   display: flex;
+   flex-direction: column;
+   padding: 16px 16px 0;
+   width: 100%;
+   height: 100%;
+
+   .transparent-overlay {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      background: rgba(from var(--background-10) r g b/0.75) !important;
+   }
+
+   &.element-hidden,
+   &.element-visible {
+      transition: none !important;
+      animation: none !important;
+   }
+
+   .highlight-circle {
+      display: none;
+   }
+}
+
+// Classe commune pour les bulles des étapes 2, 3, 4
+.step-bubble {
+   position: absolute;
+   bottom: 130px; // taille du footer + de la fleche sous la bulle
+   width: calc(100% - 32px);
+   border-radius: var(--border-radius-2);
+   display: flex;
+   flex-direction: column;
+   gap: var(--spacing-2);
+   z-index: 1100;
+
+   .bubble-content {
+      background: var(--background-4);
+      border-radius: var(--border-radius-2);
+      padding: 24px 32px;
+      color: var(--color-3);
+      font-family: var(--body-font-family);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(
+         0px,
+         calc((100vw - 375px) / 37px * var(--spacing-2)),
+         var(--spacing-2)
+      );
+   }
+   .bubble-next-button-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      margin-top: 16px;
+   }
+   .bubble-next-button {
+      border-radius: var(--border-radius-5);
+      width: 170px;
+      margin-left: clamp(0px, 30vw, 260px);
+      cursor: pointer;
+   }
+}
+
+// Mixin pour les flèches de bulles (::after)
+@mixin bubble-arrow-after($left-position) {
+   &::after {
+      content: "";
+      position: absolute;
+      width: 26.19px;
+      height: 20px;
+      left: calc(($left-position * 100vw) - 16px);
+      bottom: -19px;
+      transform: translateX(-50%);
+      border-left: 13.095px solid transparent;
+      border-right: 13.095px solid transparent;
+      border-top: 20px solid var(--background-4);
+      pointer-events: none;
+   }
+}
+
+// Overlay principal avec fond flouté
+.onboarding-overlay {
+   position: fixed;
+   top: 0;
+   max-width: var(--max-width-mobile);
+   margin: auto;
+   width: 100%;
+   height: 100%;
+   z-index: 1100;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: linear-gradient(
+      180deg,
+      var(--color-neutral-light-content-1) 0%,
+      rgba(16, 5, 46, 0.88) 44.93%,
+      rgba(16, 5, 46, 0.5) 100%
+   );
+
+   &.step-two {
+      @include step-overlay-styles;
+      @include step-mask(calc($bubble-left-step-2 * 100%) calc(100% - 65px));
+   }
+
+   &.step-three {
+      @include step-overlay-styles;
+      @include step-mask(calc($bubble-left-step-3 * 100%) calc(100% - 65px));
+   }
+
+   &.step-four {
+      @include step-overlay-styles;
+      @include step-mask(calc($bubble-left-step-4 * 100%) calc(100% - 65px));
+   }
+}
+
+.blurred-background {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   -webkit-backdrop-filter: blur(13px);
+   backdrop-filter: blur(13px);
+   z-index: 1;
+}
+
+.onboarding-container {
+   position: relative;
+   width: 100%;
+   max-width: var(--max-width-mobile);
+   height: 100vh;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   padding: calc(var(--spacing-4) + 2vh) 16px 0px;
+   box-sizing: border-box;
+   z-index: 2;
+}
+
+.top-section {
+   margin-top: 10vh;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: calc(var(--spacing-2) + 1vh);
+   min-height: calc(100px + 8vh);
+   width: 100%;
+   box-sizing: border-box;
+}
+
+.skip-button {
+   position: absolute;
+   top: 73px;
+   padding-right: var(--spacing-3);
+   right: 16px;
+   z-index: 1500;
+   color: var(--color-neutral-light-background-1);
+   cursor: pointer;
+   font-size: var(--font-size-body-lg);
+   font-weight: var(--font-weight-heading);
+   transition: all 0.2s ease;
+   background: none;
+   border: none;
+
+   &:focus-visible {
+      outline: 2px solid var(--color-neutral-light-background-1) !important;
+   }
+}
+
+.main-character-area {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: flex-end;
+   position: relative;
+   margin: calc(var(--spacing-2) + 1vh) 0 0 0;
+
+   .ghost-character {
+      min-height: 180px;
+      height: 36vh;
+      object-fit: contain;
+      margin-bottom: 1px;
+
+      svg {
+         width: 100%;
+         height: auto;
+      }
+   }
+
+   .ghost-footer {
+      margin-top: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      box-shadow: none;
+   }
+}
+
+// Classe de base pour les bulles
+.bubble-content {
+   background: var(--background-4);
+   color: var(--color-3);
+   font-family: var(--body-font-family);
+   width: 100%;
+   box-sizing: border-box;
+   position: relative;
+}
+
+// Flèches spécifiques pour les étapes 2, 3, 4 (bulles fixes) - seule différence entre les bulles
+.problem-bubble {
+   @include bubble-arrow-after($bubble-left-step-2);
+}
+
+.tools-bubble {
+   @include bubble-arrow-after($bubble-left-step-3);
+}
+
+.settings-bubble {
+   @include bubble-arrow-after($bubble-left-step-4);
+}
+
+.welcome-bubble {
+   position: relative;
+   margin: 0;
+   transform-origin: left center;
+   display: block;
+   align-self: flex-start;
+
+   .bubble-content {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-1);
+      padding: 12px 16px;
+      border-radius: var(--border-radius-5);
+      margin-bottom: 12px;
+      height: 100%;
+   }
+}
+
+.welcome-text {
+   font-size: var(--font-size-body-md);
+   color: var(--color-3);
+   text-align: center;
+   margin: 0;
+   font-weight: var(--font-weight-body);
+   font-family: var(--body-font-family);
+}
+
+.app-logo {
+   width: clamp(112px, 11.2vw, 112px) !important;
+   height: clamp(18px, 1.8vw, 18px) !important;
+   min-width: 112px !important;
+   min-height: 18px !important;
+   max-width: 112px !important;
+   max-height: 18px !important;
+   object-fit: contain;
+}
+
+.explanation-bubble {
+   width: 100%;
+   max-width: 380px;
+   margin: 0;
+   height: 136px;
+   transform-origin: left center;
+   display: block;
+   align-self: flex-start;
+
+   .bubble-content {
+      display: flex;
+      align-items: center;
+      padding: 24px 16px;
+      border-radius: var(--border-radius-3);
+      margin-bottom: 15px;
+      height: 100%;
+   }
+
+   p {
+      font-size: var(--font-size-body-md);
+      color: var(--color-3);
+      margin: 0;
+      font-weight: var(--font-weight-body);
+      font-family: var(--body-font-family);
+      text-align: left;
+      width: 100%;
+   }
+
+   ::ng-deep .ghost-mode {
+      color: var(--color-11);
+      font-weight: var(--font-weight-heading);
+   }
+}
+
+.ghost-footer {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 100%;
+   margin-top: 1px;
+   padding-top: 0;
+   transform-origin: center center;
+}
+
+.onboarding-step-one {
+   width: 100%;
+   height: 100%;
+
+   .bubble-content {
+      position: relative;
+   }
+
+   .bubble-content::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      width: 22px;
+      height: 18px;
+      background: var(--background-4);
+      opacity: 1;
+      transform: rotate(155deg);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      border-bottom-left-radius: var(--border-radius-2);
+   }
+
+   .welcome-bubble .bubble-content::after {
+      left: -3px;
+   }
+
+   .explanation-bubble .bubble-content::after {
+      left: -6px;
+   }
+}
+
+.sad-ghost-wrapper {
+   position: relative;
+   z-index: 1200;
+   .sad-ghost-character {
+      height: 40vh;
+   }
+   &.sad-ghost-two {
+      bottom: -40px;
+      margin-left: auto;
+      margin-right: 0px;
+   }
+   &.sad-ghost-three {
+      margin-left: auto;
+      margin-right: auto;
+   }
+   &.sad-ghost-four {
+      bottom: -60px;
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+.start-button {
+   width: 100%;
+   height: 48px;
+   margin: 0 0 48px 0;
+}
+
+@keyframes onboardingImagePop {
+   from {
+      opacity: 0;
+      transform: scale(0.85);
+   }
+
+   to {
+      opacity: 1;
+      transform: scale(1);
+   }
+}
+
+.ghost-character,
+.sad-ghost-character {
+   opacity: 0;
+   transform: scale(0.85);
+   animation: onboardingImagePop 200ms ease-out 200ms forwards;
+}
+
+// Style général pour tous les boutons "Suivant" des étapes 2, 3, 4
+.bubble-next-button {
+   height: 48px;
+   background: var(--color-8);
+   border-radius: var(--border-radius-5);
+   padding: var(--spacing-3) var(--spacing-5);
+   color: var(--color-17);
+   font-size: var(--font-size-body-lg);
+   font-weight: var(--font-weight-heading);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: var(--spacing-1);
+   border: none;
+   cursor: pointer;
+   transition: all 0.2s ease;
+   box-shadow: 0px 6px 16px rgba(from var(--color-primary-500) r g b/0.25);
+   align-self: stretch;
+
+   &:hover {
+      background: var(--color-8);
+      transform: translateY(-3px);
+      box-shadow: 0px 8px 20px rgba(from var(--color-primary-500) r g b/0.35);
+   }
+
+   &:active {
+      transform: translateY(0);
+      box-shadow: 0px 4px 12px rgba(from var(--color-primary-500) r g b/0.25);
+   }
+
+   .arrow-icon {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.2s ease;
+      display: block;
+   }
+
+   &:hover .arrow-icon {
+      transform: translateX(6px);
+   }
+}
+
+.problem-title {
+   font-family: var(--heading-font-family);
+   font-size: var(--font-size-h3);
+   font-weight: var(--font-weight-heading);
+   color: var(--color-3);
+   width: calc(
+      100% + 20px
+   ); // pour éviter le wrap trop brutal sur le dernier smiley
+}
+
+.problem-description {
+   font-family: var(--body-font-family);
+   font-size: var(--font-size-body-md);
+   font-weight: var(--font-weight-body);
+   line-height: var(--line-height-body);
+   color: var(--color-neutral-content-1);
+   letter-spacing: var(--letter-spacing-body);
+}
+
+.problem-header {
+   margin-bottom: var(--spacing-2);
+}
+
+.ghost-dark-wrapper {
+   position: relative;
+   display: inline-block;
+}

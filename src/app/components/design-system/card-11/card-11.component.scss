@@ -1,0 +1,35 @@
+.card-swiper-container {
+   &:focus-visible {
+      outline: 3px none var(--color-1) !important;
+      outline-offset: -4px !important;
+   }
+}
+
+.card-11-description {
+   margin: var(--spacing-4) var(--spacing-4) var(--spacing-9) var(--spacing-4);
+}
+
+.card-11-img {
+   max-height: 90%;
+   max-width: 26vh;
+}
+
+.nav-btn {
+   padding: calc(var(--spacing) * 2);
+   background-color: var(--background-12);
+   border: var(--border) var(--color-13);
+   border-radius: calc(infinity * 1px);
+   z-index: 10;
+   position: absolute;
+   color: var(--color-14);
+   width: 44px;
+   height: 44px;
+}
+
+.previous-btn {
+   left: calc(var(--spacing) * 2);
+}
+
+.next-btn {
+   right: calc(var(--spacing) * 2);
+}

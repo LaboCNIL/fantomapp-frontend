@@ -1,0 +1,368 @@
+<div
+   class="onboarding-overlay"
+   [class.step-two]="currentStep() === 2"
+   [class.step-three]="currentStep() === 3"
+   [class.step-four]="currentStep() === 4"
+   [class.problem-active]="currentStep() === 2"
+>
+   <!-- Fond flouté de l'application -->
+   <div class="blurred-background"></div>
+
+   <!-- ===== ÉTAPE 1 : ONBOARDING INITIAL ===== -->
+   @if (currentStep() === 1) {
+   <div class="onboarding-step-one">
+      <div class="onboarding-container">
+         <h1 class="sr-only">
+            {{ "ONBOARDING.WELCOME_TO" | translate }}
+         </h1>
+         <!-- Zone du haut : Bulles de l'étape 1 -->
+         <div class="top-section">
+            <!-- Bulle de bienvenue -->
+            <div
+               class="welcome-bubble"
+               [@slideInUp]="animationStates().welcome"
+            >
+               <div class="bubble-content">
+                  <span class="welcome-text">{{
+                     "ONBOARDING.WELCOME_TO" | translate
+                  }}</span>
+                  <!-- Logo FantomApp dans la bulle de bienvenue -->
+                  @if (!isDarkMode()) {
+                  <img
+                     src="assets/images/onboarding/logo-fantomapp.svg"
+                     [alt]="'ALT_TEXT.ONBOARDING.LOGO_FANTOMAPP' | translate"
+                     class="app-logo"
+                  />
+                  } @else {
+                  <img
+                     src="assets/images/logo-fantomapp-dark.svg"
+                     [alt]="'ALT_TEXT.ONBOARDING.LOGO_FANTOMAPP' | translate"
+                     class="app-logo"
+                  />
+                  }
+                  <span aria-hidden="true">🎉</span>
+               </div>
+            </div>
+
+            <!-- Bulle explicative -->
+            <div
+               class="explanation-bubble"
+               [@slideInUp]="animationStates().explanation"
+            >
+               <div class="bubble-content">
+                  <p
+                     [innerHTML]="
+                        'ONBOARDING.GHOST_MODE_EXPLANATION' | translate
+                     "
+                  ></p>
+               </div>
+            </div>
+         </div>
+
+         <!-- Fantôme pancarte (étape 1) -->
+         <div
+            class="main-character-area"
+            [@ghostAppear]="animationStates().ghost"
+         >
+            @if (animationStates().ghost === 'visible') { @if (!isDarkMode()) {
+            <img
+               src="assets/images/onboarding/switch-pancarte.svg"
+               alt=""
+               aria-hidden="true"
+               class="ghost-character"
+            />
+            } @else {
+            <div class="ghost-dark-wrapper">
+               <img
+                  src="assets/images/switch-pancarte-dark.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="ghost-character"
+               />
+            </div>
+            } }
+         </div>
+
+         <!-- Contrôles de navigation -->
+         <div class="ghost-footer" [@slideInUp]="animationStates().nextButton">
+            <button
+               #step1NextButton
+               type="button"
+               class="start-button bubble-next-button"
+               (click)="completeOnboarding(); $event.stopPropagation()"
+            >
+               <span class="button-text">{{
+                  "ONBOARDING.NEXT" | translate
+               }}</span>
+               <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="arrow-icon"
+               >
+                  <path
+                     d="M4 12L19 12"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-miterlimit="10"
+                     stroke-linecap="round"
+                  />
+                  <path
+                     d="M13 6L19 12L13 18"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-miterlimit="10"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                  />
+               </svg>
+            </button>
+         </div>
+
+         <!-- Bouton Passer en haut à droite -->
+         <button
+            #step1SkipButton
+            type="button"
+            class="skip-button"
+            [@slideInUp]="animationStates().skip"
+            (click)="closeOnboarding(); $event.stopPropagation()"
+         >
+            {{ "ONBOARDING.SKIP" | translate }}
+         </button>
+      </div>
+   </div>
+   }
+
+   <!-- ===== ÉTAPE 2 : DÉMONSTRATION PROBLÈME ===== -->
+   @if (currentStep() === 2) {
+   <div class="onboarding-step">
+      <!-- Bulle d'aide pour l'étape 2 (problème) -->
+      <div class="step-bubble problem-bubble">
+         <!-- Fantôme triste pour l'étape 2 - positionné relativement à la bulle -->
+         <div class="sad-ghost-wrapper sad-ghost-two">
+            <img
+               src="assets/images/onboarding/Switch-triste-img.svg"
+               alt=""
+               aria-hidden="true"
+               class="sad-ghost-character"
+            />
+         </div>
+         <div class="bubble-content">
+            <div class="problem-header">
+               <h3
+                  class="problem-title"
+                  role="heading"
+                  aria-level="1"
+                  [innerHTML]="'ONBOARDING.STEP_TWO.TITLE' | translate"
+               ></h3>
+            </div>
+            <p class="problem-description">
+               {{ "ONBOARDING.STEP_TWO.DESCRIPTION" | translate }}
+            </p>
+            <div class="bubble-next-button-container">
+               <button
+                  #step2NextButton
+                  type="button"
+                  class="bubble-next-button"
+                  (click)="completeOnboarding(); $event.stopPropagation()"
+               >
+                  <span class="button-text">{{
+                     "ONBOARDING.NEXT" | translate
+                  }}</span>
+                  <svg
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     class="arrow-icon"
+                  >
+                     <path
+                        d="M4 12L19 12"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M13 6L19 12L13 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                  </svg>
+               </button>
+            </div>
+         </div>
+      </div>
+
+      <!-- Cercle de mise en évidence pour l'étape 2 -->
+      <div class="highlight-circle"></div>
+
+      <!-- Bouton Passer pour l'étape 2 -->
+      <button
+         #step2SkipButton
+         type="button"
+         class="skip-button"
+         (click)="closeOnboarding(); $event.stopPropagation()"
+      >
+         {{ "ONBOARDING.SKIP" | translate }}
+      </button>
+   </div>
+   }
+
+   <!-- ===== ÉTAPE 3 : DÉMONSTRATION OUTILS ===== -->
+   @if (currentStep() === 3) {
+   <div class="onboarding-step">
+      <!-- Bulle d'aide pour l'étape 3 (outils) -->
+      <div class="step-bubble tools-bubble">
+         <!-- Fantôme pour l'étape 3 - positionné relativement à la bulle -->
+         <div class="sad-ghost-wrapper sad-ghost-three">
+            <img
+               src="assets/images/onboarding/illu-onboarding.svg"
+               alt=""
+               aria-hidden="true"
+               class="sad-ghost-character"
+            />
+         </div>
+         <div class="bubble-content">
+            <div class="problem-header">
+               <h3
+                  class="problem-title"
+                  role="heading"
+                  aria-level="1"
+                  [innerHTML]="'ONBOARDING.STEP_THREE.TITLE' | translate"
+               ></h3>
+            </div>
+            <p class="problem-description">
+               {{ "ONBOARDING.STEP_THREE.DESCRIPTION" | translate }}
+            </p>
+            <div class="bubble-next-button-container">
+               <button
+                  #step3NextButton
+                  type="button"
+                  class="bubble-next-button"
+                  (click)="completeOnboarding(); $event.stopPropagation()"
+               >
+                  <span class="button-text">{{
+                     "ONBOARDING.NEXT" | translate
+                  }}</span>
+                  <svg
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     class="arrow-icon"
+                  >
+                     <path
+                        d="M4 12L19 12"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                     />
+                     <path
+                        d="M13 6L19 12L13 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                     />
+                  </svg>
+               </button>
+            </div>
+         </div>
+      </div>
+
+      <!-- Cercle de mise en évidence pour l'étape 3 -->
+      <div class="highlight-circle"></div>
+
+      <!-- Bouton Passer pour l'étape 3 -->
+      <button
+         #step3SkipButton
+         type="button"
+         class="skip-button"
+         (click)="closeOnboarding(); $event.stopPropagation()"
+      >
+         {{ "ONBOARDING.SKIP" | translate }}
+      </button>
+   </div>
+   }
+
+   <!-- ===== ÉTAPE 4 : DÉMONSTRATION PARAMÈTRES ===== -->
+   @if (currentStep() === 4) {
+   <div class="onboarding-step">
+      <!-- Bulle d'aide pour l'étape 4 (paramètres) -->
+      <div class="step-bubble settings-bubble">
+         <!-- Fantôme triste pour l'étape 4 -->
+         <div class="sad-ghost-wrapper sad-ghost-four">
+            <img
+               src="assets/images/onboarding/illu-onboarding-4.svg"
+               alt=""
+               aria-hidden="true"
+               class="sad-ghost-character"
+            />
+         </div>
+         <div class="bubble-content">
+            <div class="problem-header">
+               <h3
+                  class="problem-title"
+                  role="heading"
+                  aria-level="1"
+                  [innerHTML]="'ONBOARDING.STEP_FOUR.TITLE' | translate"
+               ></h3>
+            </div>
+            <p class="problem-description">
+               {{ "ONBOARDING.STEP_FOUR.DESCRIPTION" | translate }}
+            </p>
+            <div class="bubble-next-button-container">
+               <button
+                  #step4NextButton
+                  type="button"
+                  class="bubble-next-button"
+                  (click)="completeOnboarding(); $event.stopPropagation()"
+               >
+                  <span class="button-text">{{
+                     "COMMON.UNDERSTOOD" | translate
+                  }}</span>
+                  <svg
+                     width="20"
+                     height="20"
+                     viewBox="0 0 16 13"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
+                     class="arrow-icon"
+                  >
+                     <path
+                        d="M1.00002 6.87193L5.03676 10.9087L14.9458 0.999628"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                     />
+                  </svg>
+               </button>
+            </div>
+         </div>
+      </div>
+
+      <!-- Cercle de mise en évidence pour l'étape 4 -->
+      <div class="highlight-circle"></div>
+
+      <!-- Bouton Passer pour l'étape 4 -->
+      <button
+         #step4SkipButton
+         type="button"
+         class="skip-button"
+         (click)="closeOnboarding(); $event.stopPropagation()"
+      >
+         {{ "ONBOARDING.SKIP" | translate }}
+      </button>
+   </div>
+   }
+</div>

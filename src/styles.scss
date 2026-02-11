@@ -1,0 +1,723 @@
+/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+@use "material-icons/iconfont/material-icons.scss";
+
+// Déclaration de la police Lexend (Variable Font) - Pour les titres
+@font-face {
+   font-family: "Lexend";
+   src: url("assets/fonts/Lexend/Lexend-VariableFont_wght.ttf")
+      format("truetype-variations");
+   font-weight: 100 900;
+   font-style: normal;
+   font-display: swap;
+}
+
+// Déclaration de la police Nunito (Variable Font) - Pour le corps du texte
+@font-face {
+   font-family: "Nunito";
+   src: url("assets/fonts/Nunito/Nunito-VariableFont_wght.ttf")
+      format("truetype-variations");
+   font-weight: 100 900;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: "Nunito";
+   src: url("assets/fonts/Nunito/Nunito-Italic-VariableFont_wght.ttf")
+      format("truetype-variations");
+   font-weight: 100 900;
+   font-style: italic;
+   font-display: swap;
+}
+
+:root {
+   // Variables de typographie selon les spécifications
+   --heading-font-family: "Lexend", Arial, sans-serif;
+   --body-font-family: "Nunito", Arial, sans-serif;
+
+   --max-width-viewport: 520px;
+   --max-width-mobile: 770px;
+
+   // Tailles de police
+   --font-size-h1: 32px;
+   --font-size-h2: 28px;
+   --font-size-h3: 24px;
+   --font-size-h4: 22px;
+   --font-size-h5: 20px;
+   --font-size-h6: 18px;
+   --font-size-body-lg: 18px;
+   --font-size-body-md: 16px;
+   --font-size-body-sm: 14px;
+   --font-size-body-xs: 12px;
+
+   // Hauteurs de ligne
+   --line-height-h1: normal;
+   --line-height-h2: normal;
+   --line-height-h3: normal;
+   --line-height-h4: normal;
+   --line-height-h5: 25px;
+   --line-height-h6: 22.6px;
+   --line-height-body: 21.8px;
+
+   // Bordures
+   --border: solid 1px;
+   --border-radius-1: 8px;
+   --border-radius-2: 16px;
+   --border-radius-3: 20px;
+   --border-radius-4: 24px;
+   --border-radius-5: 40px;
+   --border-radius-6: 50px;
+
+   // Poids de police
+   --font-weight-title: 700;
+   --font-weight-heading: 500;
+   --font-weight-body: 400;
+
+   // Espacement des lettres
+   --letter-spacing-heading: 0%;
+   --letter-spacing-body: 0%;
+
+   // Espacements
+   --spacing-1: 8px;
+   --spacing-2: 12px;
+   --spacing-3: 16px;
+   --spacing-4: 24px;
+   --spacing-5: 32px;
+   --spacing-6: 40px;
+   --spacing-7: 44px;
+   --spacing-8: 48px;
+   --spacing-9: 56px;
+   --spacing-10: 64px;
+   --spacing-11: 72px;
+
+   // Ombres
+   --shadow-light-0: 0px 0px 0px 1px #625c700a, 0px 1px 1px -0.5px #16122114,
+      0px 3px 3px -1.5px #625c700a, 0px 6px 6px -3px #958fa30a,
+      0px 12px 12px -6px #625c700a;
+   --shadow-light-1: 0px 2px 6px 2px #00000026, 0px 1px 2px 0px #0000004d;
+   --shadow-dark-0: 0px 0px 0px 1px #291e430a, 0px 1px 1px -0.5px #140d2614,
+      0px 3px 3px -1.5px #291e430a, 0px 6px 6px -3px #291e430a,
+      0px 12px 12px -6px #291e430a;
+
+   --shadow-1: var(--shadow-light-0);
+
+   // Couleurs
+   // Primary (Blue)
+   --color-primary-50: #f3f1ff;
+   --color-primary-100: #e9e6ff;
+   --color-primary-200: #d5d1ff;
+   --color-primary-300: #b7abff;
+   --color-primary-400: #937cff;
+   --color-primary-500: #7347ff;
+   --color-primary-600: #6222ff;
+   --color-primary-700: #5410f1;
+   --color-primary-800: #420cc0;
+   --color-primary-900: #3a0da5;
+   --color-primary-950: #210471;
+   // Red
+   --color-red-50: #fef2f3;
+   --color-red-100: #fee2e4;
+   --color-red-200: #ffc9cd;
+   --color-red-300: #fda4ab;
+   --color-red-400: #f9707b;
+   --color-red-500: #f03948;
+   --color-red-600: #de2433;
+   --color-red-700: #bb1a27;
+   --color-red-800: #9a1a24;
+   --color-red-900: #801c24;
+   --color-red-950: #46090e;
+   // Purple
+   --color-purple-50: #faf4ff;
+   --color-purple-100: #f2e5ff;
+   --color-purple-200: #e7d0ff;
+   --color-purple-300: #d5acff;
+   --color-purple-400: #ba76ff;
+   --color-purple-500: #a042ff;
+   --color-purple-600: #912aff;
+   --color-purple-700: #760ee2;
+   --color-purple-800: #6512b7;
+   --color-purple-900: #541093;
+   --color-purple-950: #37006f;
+   // Green
+   --color-green-50: #effef6;
+   --color-green-100: #dafeeb;
+   --color-green-200: #b7fbd9;
+   --color-green-300: #7ff6bc;
+   --color-green-400: #40e896;
+   --color-green-500: #18df7f;
+   --color-green-600: #0cad5f;
+   --color-green-700: #0d884d;
+   --color-green-800: #106b41;
+   --color-green-900: #105737;
+   --color-green-950: #02311d;
+   // Pink
+   --color-pink-50: #fff1f3;
+   --color-pink-100: #ffe4e9;
+   --color-pink-200: #fdced8;
+   --color-pink-300: #fca5b8;
+   --color-pink-400: #f97393;
+   --color-pink-500: #f14271;
+   --color-pink-600: #df205c;
+   --color-pink-700: #bb154d;
+   --color-pink-800: #9d1447;
+   --color-pink-900: #861543;
+   --color-pink-950: #4b0620;
+   // Cyan
+   --color-cyan-50: #edfcfe;
+   --color-cyan-100: #d0f5fd;
+   --color-cyan-200: #a8eaf9;
+   --color-cyan-300: #6cdaf4;
+   --color-cyan-400: #19bae6;
+   --color-cyan-500: #0ca1ce;
+   --color-cyan-600: #0d81ad;
+   --color-cyan-700: #12688c;
+   --color-cyan-800: #185572;
+   --color-cyan-900: #184761;
+   --color-cyan-950: #0a2d42;
+   // Orange
+   --color-orange-50: #fff3f1;
+   --color-orange-100: #ffe5e0;
+   --color-orange-200: #ffcfc7;
+   --color-orange-300: #ffad9f;
+   --color-orange-400: #ff7f68;
+   --color-orange-500: #fa5538;
+   --color-orange-600: #e8391a;
+   --color-orange-700: #c32c12;
+   --color-orange-800: #a12813;
+   --color-orange-900: #852717;
+   --color-orange-950: #491006;
+   // Beige
+   --color-beige-50: #f9f5f3;
+   --color-beige-100: #f5efeb;
+   --color-beige-200: #e2d0c6;
+   --color-beige-300: #cfb1a2;
+   --color-beige-400: #bb8d7c;
+   --color-beige-500: #ad7462;
+   --color-beige-600: #a06256;
+   --color-beige-700: #855049;
+   --color-beige-800: #6d433f;
+   --color-beige-900: #593835;
+   --color-beige-950: #2f1c1b;
+   // Blue
+   --color-blue-50: #edf3ff;
+   --color-blue-100: #dee9ff;
+   --color-blue-200: #c3d5ff;
+   --color-blue-300: #9fb8ff;
+   --color-blue-400: #7891ff;
+   --color-blue-500: #596afb;
+   --color-blue-600: #3339f0;
+   --color-blue-700: #2d2fd5;
+   --color-blue-800: #282cab;
+   --color-blue-900: #282d87;
+   --color-blue-950: #181a4e;
+   // Neutral
+   --color-neutral-light-background-1: #ffffff;
+   --color-neutral-light-background-1_30: #ffffff4d;
+   --color-neutral-light-background-1_50: #ffffff80;
+   --color-neutral-light-background-1_60: #ffffff99;
+   --color-neutral-light-background-1_70: #ffffffb2;
+   --color-neutral-light-background-1_80: #ffffffcc;
+   --color-neutral-light-background-2: #faf9fb;
+   --color-neutral-light-background-2_80: #faf9fbcc;
+   --color-neutral-light-background-3: #f6f5fa;
+   --color-neutral-light-background-4: #d6d3de;
+   --color-neutral-light-background-5: #f2f1f4;
+   --color-neutral-light-content-1: #10052e;
+   --color-neutral-light-content-1_66: #10052e66;
+   --color-neutral-light-content-2: #291a4d;
+   --color-neutral-light-content-3: #484158;
+   --color-neutral-light-content-4: #605775;
+   --color-neutral-light-content-5: #958fa3;
+
+   --color-neutral-dark-background-1: #140d26;
+   --color-neutral-dark-background-1_30: #140d264d;
+   --color-neutral-dark-background-2: #291e43;
+   --color-neutral-dark-background-2_30: #291e434d;
+   --color-neutral-dark-background-2_60: #291e4399;
+   --color-neutral-dark-background-2_70: #291e43b2;
+   --color-neutral-dark-background-2_80: #291e43cc;
+   --color-neutral-dark-background-3: #443a5c;
+   --color-neutral-dark-background-4: #897da6;
+
+   // Custom variables
+   --background-1: var(--color-neutral-light-background-3);
+   --background-2: var(--color-neutral-light-background-1);
+   --background-3: var(--color-primary-200);
+   --background-4: var(--color-neutral-light-background-1);
+   --background-5: var(--color-primary-50);
+   --background-6: var(--color-neutral-light-background-1);
+   --background-7: var(--color-neutral-light-background-3);
+   --background-8: var(--color-primary-50);
+   --background-9: var(--color-neutral-light-background-2);
+   --background-10: var(--color-primary-50);
+   --background-11: var(--color-neutral-light-background-2);
+   --background-12: var(--color-primary-50);
+   --background-13: var(--color-neutral-light-background-1);
+   --background-14: var(--color-neutral-light-background-2);
+   --background-15: var(--color-primary-50);
+   --background-16: var(--color-primary-800);
+   --background-17: var(--color-blue-200);
+   --background-18: var(--color-blue-600);
+   --background-19: linear-gradient(
+      0deg,
+      #f7f6f9 29.29%,
+      rgba(247, 246, 249, 0.750971) 61.66%,
+      rgba(247, 246, 249, 0.575324) 77.99%,
+      rgba(247, 246, 249, 0.2) 94.29%
+   );
+   --background-20: var(--color-neutral-light-background-2_80);
+   --background-21: var(--color-primary-300);
+   --background-22: var(--color-primary-50);
+   --background-23: var(--color-neutral-light-background-1_80);
+   --background-24: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.3) 99.47%
+   );
+   --background-25: linear-gradient(
+      270deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.4) 100%
+   );
+   --background-26: var(--color-neutral-light-background-1_50);
+   --background-27: var(--color-neutral-light-background-1_30);
+   --background-28: var(--color-neutral-light-background-3);
+   --background-29: var(--color-primary-800);
+   --background-30: var(--color-primary-100);
+   --background-31: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0) 100%
+   );
+   --background-32: var(--color-neutral-light-content-3);
+   --background-33: var(--color-primary-50);
+   --background-34: var(--color-neutral-light-background-1_50);
+   --background-35: var(--color-neutral-light-background-1_70);
+   --background-36: var(--color-neutral-light-background-1);
+   --background-37: var(--color-neutral-light-background-1_30);
+   --background-38: var(--color-neutral-light-background-3);
+   --background-39: var(--color-primary-50);
+   --background-40: var(--color-neutral-light-background-3);
+   --background-41: var(--color-neutral-light-background-2);
+
+   --color-1: var(--color-neutral-light-content-2);
+   --color-2: var(--color-primary-950);
+   --color-3: var(--color-neutral-light-content-1);
+   --color-4: var(--color-neutral-light-content-2);
+   --color-5: var(--color-neutral-light-content-4);
+   --color-6: var(--color-primary-800);
+   --color-7: var(--color-primary-800);
+   --color-8: var(--color-primary-800);
+   --color-9: var(--color-neutral-light-content-3);
+   --color-10: var(--color-neutral-light-content-2);
+   --color-11: var(--color-primary-800);
+   --color-12: var(--color-primary-400);
+   --color-13: var(--color-primary-200);
+   --color-14: var(--color-primary-800);
+   --color-15: var(--color-neutral-light-content-2);
+   --color-16: var(--color-primary-600);
+   --color-17: var(--color-neutral-light-background-3);
+   --color-18: var(--color-neutral-light-background-1);
+   --color-19: var(--color-primary-800);
+   --color-20: var(--color-primary-800);
+   --color-21: var(--color-red-950);
+   --color-22: var(--color-blue-950);
+   --color-23: var(--color-neutral-light-background-1);
+   --color-24: var(--color-primary-800);
+   --color-25: transparent;
+   --color-26: transparent;
+   --color-27: var(--color-red-950);
+   --color-28: var(--color-blue-950);
+   --color-29: var(--color-orange-950);
+   --color-30: var(--color-orange-950);
+   --color-31: var(--color-neutral-light-content-2);
+   --color-32: var(--color-green-950);
+   --color-33: var(--color-primary-200);
+   --color-34: var(--color-blue-950);
+   --color-35: var(----color-neutral-light-content-3);
+   --color-36: var(--color-neutral-light-content-3);
+   --color-37: var(--color-primary-800);
+   --color-38: var(--color-neutral-light-background-3);
+
+   body {
+      font-family: var(--body-font-family);
+      font-weight: var(--font-weight-body);
+      font-size: var(--font-size-body-md);
+      line-height: var(--line-height-body);
+      letter-spacing: var(--letter-spacing-body);
+      background-color: var(--background-1);
+      color: var(--color-1);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      touch-action: pan-x pan-y; // empêcher le zoom via double tap sur iOS
+   }
+
+   // Styles globaux pour tous les titres (h1 à h6)
+   h1,
+   h2,
+   h3,
+   h4,
+   h5,
+   h6 {
+      font-family: var(--heading-font-family);
+      font-weight: var(--font-weight-heading);
+      letter-spacing: var(--letter-spacing-heading);
+      margin: 0;
+      padding: 0;
+   }
+
+   // Style spécifique pour hX selon les spécifications
+   h1 {
+      font-size: var(--font-size-h1);
+      line-height: var(--line-height-h1);
+      color: var(--color-2);
+   }
+
+   h2 {
+      font-size: var(--font-size-h2);
+      line-height: var(--line-height-h2);
+      color: var(--color-3);
+   }
+
+   h3 {
+      font-size: var(--font-size-h3);
+      line-height: var(--line-height-h3);
+      color: var(--color-3);
+   }
+
+   h4 {
+      font-size: var(--font-size-h4);
+      line-height: var(--line-height-h4);
+   }
+
+   h5 {
+      font-size: var(--font-size-h5);
+      line-height: var(--line-height-h5);
+      color: var(--color-1);
+   }
+
+   h6 {
+      font-size: var(--font-size-h6);
+      line-height: var(--line-height-h6);
+   }
+
+   .only-on-light {
+      display: block;
+   }
+
+   .only-on-dark {
+      display: none;
+   }
+
+   --swiper-pagination-bottom: 0;
+
+   @include mat.button-overrides(
+      (
+         text-label-text-font: var(--body-font-family),
+         outlined-label-text-font: var(--body-font-family),
+         protected-label-text-font: var(--body-font-family),
+         filled-label-text-font: var(--body-font-family),
+      )
+   );
+
+   @include mat.radio-overrides(
+      (
+         selected-focus-icon-color: var(--color-6),
+         selected-icon-color: var(--color-6),
+         selected-hover-icon-color: var(--color-6),
+         selected-pressed-icon-color: var(--color-6),
+         unselected-focus-icon-color: var(--color-7),
+         unselected-icon-color: var(--color-7),
+         unselected-hover-icon-color: var(--color-7),
+         unselected-pressed-icon-color: var(--color-7),
+      )
+   );
+
+   @include mat.divider-overrides(
+      (
+         color: var(--color-primary-100),
+         width: 2px,
+      )
+   );
+
+   @include mat.fab-overrides(
+      (
+         container-shape: 50%,
+         container-elevation-shadow: 0,
+         container-color: var(--background-12),
+         focus-container-elevation-shadow: none,
+         hover-container-elevation-shadow: none,
+         pressed-container-elevation-shadow: none,
+      )
+   );
+
+   mat-slider {
+      height: 35px;
+      --mdc-slider-handle-color: white;
+      --mdc-slider-focus-handle-color: white;
+      --mdc-slider-handle-width: 22px;
+      --mdc-slider-handle-height: 22px;
+      --mdc-slider-active-track-color: gray;
+      --mdc-slider-inactive-track-color: gray;
+      --mdc-slider-active-track-height: 10px;
+      --mdc-slider-inactive-track-height: 10px;
+
+      .mdc-slider__track--inactive {
+         opacity: 1;
+      }
+
+      .mdc-slider__input {
+         height: 35px;
+      }
+
+      .mdc-slider__thumb {
+         height: 35px;
+      }
+
+      .mat-mdc-slider-visual-thumb .mat-ripple {
+         display: none;
+      }
+   }
+
+   @include mat.menu-overrides(
+      (
+         item-label-text-font: var(--body-font-family),
+         container-color: var(--background-10),
+         item-label-text-color: var(--color-14),
+         container-shape: var(--border-radius-1),
+         container-elevation-shadow: var(--shadow-1),
+      )
+   );
+
+   .lang-trigger {
+      @include mat.button-overrides(
+         (
+            text-pressed-state-layer-opacity: 0,
+            text-focus-state-layer-opacity: 0,
+            text-hover-state-layer-opacity: 0,
+            text-ripple-color: var(--background-6),
+         )
+      );
+   }
+
+   .toolbar-nav {
+      @include mat.button-overrides(
+         (
+            text-pressed-state-layer-opacity: 0,
+            text-focus-state-layer-opacity: 0,
+            text-hover-state-layer-opacity: 0,
+            text-ripple-color: var(--background-6),
+         )
+      );
+   }
+
+   .mat-mdc-menu-panel {
+      margin: 14px 0;
+
+      .mat-mdc-menu-content {
+         padding: 0;
+      }
+
+      .mat-mdc-menu-item {
+         padding: 4px var(--spacing-2);
+         min-width: 154px;
+         min-height: 36px;
+
+         &:hover,
+         &.active {
+            background-color: var(--background-3);
+            color: var(--color-37);
+            mat-icon {
+               color: var(--color-37) !important;
+            }
+         }
+
+         .mat-mdc-menu-item-text {
+            display: flex;
+            justify-content: end;
+         }
+      }
+   }
+
+   .blurred-backdrop {
+      background-color: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+   }
+
+   @include mat.tooltip-overrides(
+      (
+         container-color: var(--color-24),
+         container-shape: 20px,
+         supporting-text-color: var(--color-neutral-light-background-1),
+         supporting-text-font: var(--body-font-family),
+         supporting-text-size: var(--font-size-body-md),
+      )
+   );
+
+   .mat-mdc-tooltip-surface {
+      padding: 16px 24px;
+      width: 98%;
+      max-width: none;
+   }
+
+   .modal-slideup {
+      .mdc-dialog__container {
+         animation: slideUp 500ms ease-out;
+
+         .mdc-dialog__surface {
+            border-radius: var(--border-radius-3) var(--border-radius-3) 0 0;
+         }
+      }
+   }
+
+   @keyframes slideUp {
+      from {
+         transform: translateY(100%);
+         opacity: 0;
+      }
+
+      to {
+         transform: translateY(0);
+         opacity: 1;
+      }
+   }
+
+   .snackbar-neutral {
+      --mdc-snackbar-supporting-text-font: var(--body-font-family);
+   }
+
+   .ckeditor-content {
+      ul {
+         list-style: disc !important;
+         margin-left: 2rem;
+      }
+
+      a {
+         color: var(--color-8);
+         text-decoration: underline;
+      }
+   }
+
+   *:focus-visible {
+      outline: 3px solid var(--color-1) !important;
+      outline-offset: 4px !important;
+   }
+}
+
+// Dark overrides
+:root.dark-theme {
+   .only-on-dark {
+      display: block;
+   }
+
+   .only-on-light {
+      display: none;
+   }
+
+   --shadow-1: var(--shadow-dark-0);
+
+   --background-1: var(--color-neutral-dark-background-1);
+   --background-2: var(--color-neutral-dark-background-3);
+   --background-3: var(--color-primary-100);
+   --background-4: var(--color-neutral-dark-background-2);
+   --background-5: var(--color-neutral-dark-background-1);
+   --background-6: var(--color-neutral-dark-background-1);
+   --background-7: var(--color-neutral-dark-background-2);
+   --background-8: var(--color-primary-950);
+   --background-9: var(--color-neutral-dark-background-1);
+   --background-10: var(--color-neutral-dark-background-2);
+   --background-11: var(--color-neutral-dark-background-1);
+   --background-12: var(--color-neutral-dark-background-2);
+   --background-13: var(--color-neutral-light-content-2);
+   --background-14: var(--color-neutral-dark-background-1);
+   --background-15: var(--color-neutral-dark-background-2);
+   --background-16: var(--color-neutral-light-background-4);
+   --background-17: var(--color-blue-600);
+   --background-18: var(--color-blue-950);
+   --background-19: linear-gradient(
+      0deg,
+      #140d26 29.29%,
+      rgba(41, 30, 67, 0) 94.29%
+   );
+
+   --background-20: var(--color-neutral-dark-background-1);
+   --background-21: var(--color-neutral-dark-background-3);
+   --background-22: var(--color-neutral-dark-background-2);
+   --background-23: var(--color-neutral-dark-background-2_80);
+   --background-24: linear-gradient(
+      180deg,
+      rgba(41, 30, 67, 0.6) 0%,
+      rgba(41, 30, 67, 0.3) 99.47%
+   );
+   --background-25: linear-gradient(
+      270deg,
+      #140d26 0%,
+      rgba(20, 13, 38, 0.4) 100%
+   );
+   --background-26: #140d264d;
+
+   --background-27: linear-gradient(
+      180deg,
+      var(--color-neutral-dark-background-1_70),
+      var(--color-neutral-dark-background-1_30)
+   );
+   --background-28: var(--color-neutral-dark-background-4);
+   --background-29: var(--color-neutral-dark-background-1);
+   --background-30: var(--color-neutral-dark-background-2);
+   --background-31: linear-gradient(
+      180deg,
+      #140d26 0%,
+      rgba(20, 13, 38, 0) 100%
+   );
+   --background-32: var(--color-neutral-light-background-3);
+   --background-33: var(--color-neutral-dark-background-1);
+   --background-34: var(--color-neutral-dark-background-1);
+   --background-35: var(--color-neutral-dark-background-2_70);
+   --background-36: var(--color-neutral-dark-background-1);
+   --background-37: var(--color-neutral-dark-background-2);
+   --background-38: var(--color-neutral-dark-background-3);
+   --background-39: var(--color-neutral-dark-background-4);
+   --background-40: var(--color-neutral-dark-background-4);
+   --background-41: var(--color-neutral-dark-background-4);
+
+   --color-1: var(--color-neutral-light-background-2);
+   --color-2: var(--color-neutral-light-background-2);
+   --color-3: var(--color-neutral-light-background-2);
+   --color-4: var(--color-neutral-light-background-4);
+   --color-5: var(--color-neutral-light-background-4);
+   --color-6: var(--color-neutral-dark-background-1);
+   --color-7: var(--color-blue-50);
+   --color-8: var(--color-primary-100);
+   --color-9: var(--color-neutral-light-background-4);
+   --color-10: var(--color-neutral-light-background-3);
+   --color-11: var(--color-neutral-light-background-3);
+   --color-12: var(--color-primary-100);
+   --color-13: var(--color-primary-50);
+   --color-14: var(--color-primary-50);
+   --color-15: var(--color-neutral-light-background-2);
+   --color-16: var(--color-neutral-light-background-2);
+   --color-17: var(--color-primary-950);
+   --color-18: var(--color-primary-950);
+   --color-19: var(--color-neutral-light-background-2);
+   --color-20: var(--color-primary-200);
+   --color-21: var(--color-neutral-light-background-3);
+   --color-22: var(--color-neutral-light-background-3);
+   --color-23: var(--color-neutral-dark-background-2_70);
+   --color-24: var(--color-primary-400);
+   --color-25: var(--color-blue-800);
+   --color-26: var(--color-pink-800);
+   --color-27: var(--color-neutral-light-background-4);
+   --color-28: var(--color-neutral-light-background-4);
+
+   --color-29: var(--color-neutral-light-background-2);
+   --color-30: var(--color-neutral-light-background-2);
+   --color-31: var(--color-neutral-light-background-2);
+   --color-32: var(--color-neutral-light-background-2);
+   --color-33: var(--color-primary-100);
+   --color-34: var(--color-primary-200);
+   --color-35: var(--color-neutral-light-background-1);
+   --color-36: var(--color-neutral-light-background-3);
+   --color-37: var(--color-neutral-dark-background-2);
+   --color-38: transparent;
+}

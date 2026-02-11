@@ -1,0 +1,16 @@
+.template-main {
+   gap: var(--spacing-3);
+}
+
+.template-container {
+   gap: var(--spacing-4);
+   border-radius: var(--border-radius-3);
+}
+
+.template-content {
+   background-color: var(--background-2);
+   border-radius: var(--border-radius-3);
+   padding: 30px 28px;
+   font-size: var(--font-size-body-md);
+   font-family: var(--body-font-family);
+}

@@ -1,0 +1,15 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "agency.aot.fantome_app.sandbox.twa",
+      "sha256_cert_fingerprints": ["41:56:6E:62:84:7A:BF:F3:37:F7:4E:F5:11:68:9B:E9:7D:74:53:A9:03:BE:44:5C:B7:0E:8F:BB:79:5F:3A:33"]
+    }
+  },{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cnil.fantom_app.twa",
+      "sha256_cert_fingerprints": ["AF:75:2F:79:CD:FB:12:B6:FC:F0:B8:96:BD:BF:4E:30:99:9E:7E:77:54:63:FD:2A:CD:63:D8:42:77:BA:18:18"]
+    }
+  }]
